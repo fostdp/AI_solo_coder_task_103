@@ -1,0 +1,103 @@
+{
+  "users": [
+    {
+      "id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "username": "worker",
+      "password": "$2a$10$PnsIYRl6h7sZHCc1xKrzTe99Z.Zmc2J79WGO22NQV/zk0qpxndbXG",
+      "name": "张大爷",
+      "phone": "13800138000",
+      "role": "worker",
+      "created_at": "2026-05-05T01:28:52.115Z"
+    }
+  ],
+  "requests": [],
+  "reviews": [],
+  "worker_profiles": [
+    {
+      "id": "profile-001",
+      "worker_id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "bio": "热心社区服务30年，擅长水电维修、管道疏通等各种便民服务。",
+      "skills": ["水电维修", "管道疏通", "家电维修", "清洁帮忙"],
+      "experience_years": 30,
+      "service_areas": ["阳光小区1-5栋", "幸福大院"],
+      "avatar": null,
+      "created_at": "2026-05-05T01:28:52.115Z",
+      "updated_at": "2026-05-05T01:28:52.115Z"
+    }
+  ],
+  "service_prices": [
+    {
+      "id": "price-001",
+      "worker_id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "category": "水电维修",
+      "name": "水管维修",
+      "base_price": 50,
+      "unit": "次",
+      "description": "普通水管漏水维修",
+      "is_active": true,
+      "created_at": "2026-05-05T01:28:52.115Z",
+      "updated_at": "2026-05-05T01:28:52.115Z"
+    },
+    {
+      "id": "price-002",
+      "worker_id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "category": "水电维修",
+      "name": "电路检查",
+      "base_price": 30,
+      "unit": "次",
+      "description": "电路故障排查",
+      "is_active": true,
+      "created_at": "2026-05-05T01:28:52.115Z",
+      "updated_at": "2026-05-05T01:28:52.115Z"
+    },
+    {
+      "id": "price-003",
+      "worker_id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "category": "水电维修",
+      "name": "灯具安装",
+      "base_price": 20,
+      "unit": "个",
+      "description": "普通灯具安装",
+      "is_active": true,
+      "created_at": "2026-05-05T01:28:52.115Z",
+      "updated_at": "2026-05-05T01:28:52.115Z"
+    },
+    {
+      "id": "price-004",
+      "worker_id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "category": "清洁帮忙",
+      "name": "下水道疏通",
+      "base_price": 80,
+      "unit": "次",
+      "description": "普通下水道疏通",
+      "is_active": true,
+      "created_at": "2026-05-05T01:28:52.115Z",
+      "updated_at": "2026-05-05T01:28:52.115Z"
+    },
+    {
+      "id": "price-005",
+      "worker_id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "category": "清洁帮忙",
+      "name": "卫生间清洁",
+      "base_price": 60,
+      "unit": "次",
+      "description": "卫生间全面清洁",
+      "is_active": true,
+      "created_at": "2026-05-05T01:28:52.115Z",
+      "updated_at": "2026-05-05T01:28:52.115Z"
+    },
+    {
+      "id": "price-006",
+      "worker_id": "a5425403-9d99-4736-a777-edf5ad2b4b75",
+      "category": "清洁帮忙",
+      "name": "厨房清洁",
+      "base_price": 80,
+      "unit": "次",
+      "description": "厨房油污清洁",
+      "is_active": true,
+      "created_at": "2026-05-05T01:28:52.115Z",
+      "updated_at": "2026-05-05T01:28:52.115Z"
+    }
+  ],
+  "worker_applications": []
+}

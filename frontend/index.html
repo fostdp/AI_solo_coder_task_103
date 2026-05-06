@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区便民服务预约平台</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="container">
+                <h1>🏠 社区便民服务预约平台</h1>
+                <div id="user-info" class="user-info"></div>
+            </div>
+        </header>
+        
+        <nav class="nav">
+            <div class="container">
+                <button id="nav-home" class="nav-btn active">首页</button>
+                <button id="nav-workers" class="nav-btn">服务者列表</button>
+                <button id="nav-requests" class="nav-btn">我的需求</button>
+                <button id="nav-new-request" class="nav-btn">提交需求</button>
+                <button id="nav-all-requests" class="nav-btn" style="display:none;">全部需求</button>
+                <button id="nav-my-prices" class="nav-btn" style="display:none;">我的价格</button>
+                <button id="nav-stats" class="nav-btn" style="display:none;">我的统计</button>
+            </div>
+        </nav>
+        
+        <main class="main">
+            <div class="container">
+                <div id="welcome-section" class="section">
+                    <h2>欢迎来到社区便民服务平台</h2>
+                    <p class="subtitle">邻里互助，共建美好社区</p>
+                    
+                    <div class="service-cards">
+                        <div class="service-card" onclick="showServiceCategory('水电维修')">
+                            <div class="service-icon">🔧</div>
+                            <h3>水电维修</h3>
+                            <p>水管维修、电路检查、家电维修等</p>
+                            <div class="price-info">
+                                <span class="price-range">¥30-100</span>
+                                <span class="price-unit">/次</span>
+                            </div>
+                        </div>
+                        <div class="service-card" onclick="showServiceCategory('清洁帮忙')">
+                            <div class="service-icon">🧹</div>
+                            <h3>清洁帮忙</h3>
+                            <p>下水道疏通、卫生清洁、搬运帮忙等</p>
+                            <div class="price-info">
+                                <span class="price-range">¥50-100</span>
+                                <span class="price-unit">/次</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="auth-buttons" class="auth-buttons">
+                        <button id="login-btn" class="btn btn-primary">用户登录</button>
+                        <button id="register-btn" class="btn btn-secondary">新用户注册</button>
+                        <span class="divider">或</span>
+                        <button id="worker-login-btn" class="btn btn-worker">工作人员登录</button>
+                    </div>
+                    
+                    <div id="featured-workers" class="section" style="margin-top: 40px; display:none;">
+                        <h3>🌟 推荐服务者</h3>
+                        <div id="featured-workers-list"></div>
+                    </div>
+                </div>
+                
+                <div id="login-form" class="section" style="display:none;">
+                    <h2>用户登录</h2>
+                    <form id="login-form-element" class="form">
+                        <div class="form-group">
+                            <label for="login-username">用户名</label>
+                            <input type="text" id="login-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">密码</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">登录</button>
+                        <button type="button" id="back-to-welcome" class="btn btn-secondary">返回</button>
+                    </form>
+                </div>
+                
+                <div id="register-form" class="section" style="display:none;">
+                    <h2>新用户注册</h2>
+                    <form id="register-form-element" class="form">
+                        <div class="form-group">
+                            <label for="register-username">用户名</label>
+                            <input type="text" id="register-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">密码</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-name">真实姓名</label>
+                            <input type="text" id="register-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">联系电话</label>
+                            <input type="tel" id="register-phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="register-as-worker" name="register_as_worker">
+                                我要注册成为服务者（可接单提供服务）
+                            </label>
+                        </div>
+                        <div id="worker-extra-fields" style="display:none;">
+                            <div class="form-group">
+                                <label for="worker-bio">个人简介</label>
+                                <textarea id="worker-bio" name="worker_bio" rows="3" placeholder="介绍一下您的服务经验..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="worker-skills">擅长技能（用逗号分隔）</label>
+                                <input type="text" id="worker-skills" name="worker_skills" placeholder="例如：水电维修,管道疏通">
+                            </div>
+                            <div class="form-group">
+                                <label for="worker-experience">服务经验（年）</label>
+                                <input type="number" id="worker-experience" name="worker_experience" min="0" value="0">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">注册</button>
+                        <button type="button" id="back-to-welcome2" class="btn btn-secondary">返回</button>
+                    </form>
+                </div>
+                
+                <div id="workers-section" class="section" style="display:none;">
+                    <h2>服务者列表</h2>
+                    <div class="filter-bar">
+                        <select id="filter-category">
+                            <option value="">全部类别</option>
+                            <option value="水电维修">水电维修</option>
+                            <option value="清洁帮忙">清洁帮忙</option>
+                        </select>
+                        <button id="refresh-workers" class="btn btn-secondary">刷新</button>
+                    </div>
+                    <div id="workers-list"></div>
+                </div>
+                
+                <div id="worker-detail-section" class="section" style="display:none;">
+                    <h2>服务者详情</h2>
+                    <div id="worker-detail-content"></div>
+                    <button id="back-to-workers" class="btn btn-secondary">返回列表</button>
+                </div>
+                
+                <div id="my-requests-section" class="section" style="display:none;">
+                    <h2>我的服务需求</h2>
+                    <div id="requests-list" class="requests-list"></div>
+                </div>
+                
+                <div id="new-request-section" class="section" style="display:none;">
+                    <h2>提交新需求</h2>
+                    
+                    <div class="price-preview" style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; display:none;">
+                        <h4 style="margin-bottom: 10px;">💰 服务价格参考</h4>
+                        <div id="price-preview-list"></div>
+                    </div>
+                    
+                    <form id="new-request-form" class="form">
+                        <div class="form-group">
+                            <label for="request-title">需求标题</label>
+                            <input type="text" id="request-title" name="title" placeholder="例如：水管漏水需要维修" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="request-category">服务类别</label>
+                            <select id="request-category" name="category" required>
+                                <option value="">请选择类别</option>
+                                <option value="水电维修">水电维修</option>
+                                <option value="清洁帮忙">清洁帮忙</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="request-description">详细描述</label>
+                            <textarea id="request-description" name="description" rows="4" placeholder="请详细描述您的需求..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="request-address">详细地址</label>
+                            <input type="text" id="request-address" name="address" placeholder="例如：3栋2单元501室" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="request-phone">联系电话</label>
+                            <input type="tel" id="request-phone" name="phone" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">提交需求</button>
+                    </form>
+                </div>
+                
+                <div id="all-requests-section" class="section" style="display:none;">
+                    <h2>全部服务需求</h2>
+                    <div id="all-requests-list" class="requests-list"></div>
+                </div>
+                
+                <div id="my-prices-section" class="section" style="display:none;">
+                    <h2>我的服务价格</h2>
+                    <div style="margin-bottom: 20px;">
+                        <button id="add-price-btn" class="btn btn-primary">+ 添加价格</button>
+                    </div>
+                    <div id="prices-list"></div>
+                </div>
+                
+                <div id="stats-section" class="section" style="display:none;">
+                    <h2>我的服务统计</h2>
+                    <div id="stats-content"></div>
+                </div>
+                
+                <div id="request-detail-section" class="section" style="display:none;">
+                    <h2>需求详情</h2>
+                    <div id="request-detail-content"></div>
+                    <button id="back-to-list" class="btn btn-secondary">返回列表</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 社区便民服务预约平台 | 邻里互助，共建美好社区</p>
+            </div>
+        </footer>
+    </div>
+    
+    <div id="modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="modal-close" class="modal-close">&times;</span>
+            <h3 id="modal-title"></h3>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
